@@ -1,19 +1,18 @@
-const gramaticaIncidencias = {
-  inicio: ["[<prioridad>] <equipo> <sintoma> <contexto>."],
-  prioridad: ["BAJA", "MEDIA", "ALTA", "CRÍTICA"],
-  equipo: ["El portátil de contabilidad", "La impresora de red del aula", "El equipo de recepción", "El proyector de la sala de reuniones"],
-  sintoma: ["no responde al pulsar el botón de encendido", "pierde la conexión Wi-Fi cada pocos minutos", "muestra un error de permiso al imprimir", "se queda bloqueado al abrir el navegador"],
-  contexto: ["después de una actualización automática", "cuando se conecta al monitor externo", "justo antes de una reunión importante", "tras cambiar el cable de red"]
-};
+import { crearGenerador } from "./generacion.js";
 
-function generarIncidencia() {
-  const aventura = new Aventura("es");
-  aventura.fijarGramatica(gramaticaIncidencias);
-  aventura.probarGramatica(gramaticaIncidencias);
-  const incidencia = aventura.expandirGramatica("inicio");
-  console.log(incidencia);
-  document.getElementById("ticket-salida").textContent = incidencia;
+const salida = document.getElementById("ticket-salida");
+const boton = document.getElementById("btn-generar");
+try {
+  const generar = crearGenerador();
+  function generarIncidencia() {
+    const ticket = generar();
+    salida.textContent = ticket.texto;
+    console.log(ticket.texto);
+  }
+  boton.addEventListener("click", generarIncidencia);
+  generarIncidencia();
+} catch (error) {
+  salida.textContent = "No se pudo iniciar el generador.";
+  boton.disabled = true;
+  console.error(error);
 }
-
-document.getElementById("btn-generar").addEventListener("click", generarIncidencia);
-generarIncidencia();
