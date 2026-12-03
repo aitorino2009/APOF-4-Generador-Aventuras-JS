@@ -1,0 +1,26 @@
+name: Pruebas CAU
+on:
+  push:
+    branches: [main, 'test/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Pruebas unitarias
+        run: npm test
+      - name: Integración en Chrome
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/cau-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8000/tests/navegador.html > /tmp/cau-dom.html
+          cat /tmp/cau-dom.html
+          grep -q 'data-resultado="pass"' /tmp/cau-dom.html
