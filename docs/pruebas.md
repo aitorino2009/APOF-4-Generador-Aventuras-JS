@@ -10,7 +10,10 @@
 - CSS: comprobación estática de enlace, bloques, media queries y foco.
 - GitHub Actions: [ejecución 47172007367](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172007367) completada correctamente: 4 pruebas unitarias, 0 fallos, integración en Chrome real con filtros, historial, copia simulada y ancho de 360 px sin desbordamiento.
 
-Se incluyen pruebas reproducibles; el resultado de la comprobación manual no se inventa. Las comprobaciones de JavaScript anteriores no equivalen a usar Live Server en el equipo del alumno.
+- OpenSpec 2.3.0: inicialización, validación estricta del cambio y estado de los cuatro artefactos correctos en [la ejecución de CI](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172256113).
+- Vercel: despliegue de producción desde main, con respuesta HTTP 200 en [la aplicación](https://apof-4-generador-aventuras-js.vercel.app).
+
+La revisión manual complementa las pruebas automatizadas.
 
 ## Lista manual pendiente
 
@@ -24,4 +27,4 @@ Se incluyen pruebas reproducibles; el resultado de la comprobación manual no se
 - [ ] Navegar con Tab, activar controles con teclado y comprobar foco.
 - [ ] Revisar 360px y escritorio en DevTools, sin desbordamiento.
 
-Tras completar, marcar 5.3 en tasks.md y consolidar con el comando del asistente OpenSpec.
+La tarea 5.3 de OpenSpec registra esta revisión manual.
