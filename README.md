@@ -33,12 +33,14 @@ La sintaxis real de Aventura.js v2.4.1 es `<regla>`, no `#regla#`. Se utiliza la
 
 ## Pruebas
 
+[GitHub Actions](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions) ejecuta pruebas unitarias y de integración en Chrome. [Primera ejecución correcta](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172007367).
+
 Con Node.js 22 o superior: `npm test`. No requiere npm install. Para integración real, inicia Live Server y abre `tests/navegador.html`; debe indicar PASS. La copia de esa prueba usa un portapapeles simulado; verifica también el portapapeles real siguiendo [la lista de pruebas manuales](docs/pruebas.md).
 
 ## OpenSpec
 
 El cambio activo [ampliar-panel-cau](openspec/changes/ampliar-panel-cau/) conserva sus cuatro artefactos y tareas. El flujo se ha reproducido mediante ramas y la API de GitHub, no ejecutando comandos en el VS Code del usuario.
 
-Para configurar la integración en el entorno local, instala OpenSpec siguiendo sus [instrucciones](https://github.com/Fission-AI/OpenSpec), ejecuta `openspec init` y selecciona tu asistente. Después, `openspec validate ampliar-panel-cau --strict`. Consulta el estado con `openspec status --change ampliar-panel-cau`. Tras revisar la última prueba manual, usa `/opsx:apply ampliar-panel-cau` en un asistente compatible (el comando puede variar).
+El flujo CI también incluye inicialización sin asistente y validación estricta de los artefactos con OpenSpec 2.3.0. Para configurar la integración en el entorno local, instala OpenSpec siguiendo sus [instrucciones](https://github.com/Fission-AI/OpenSpec), ejecuta `openspec init` y selecciona tu asistente. Después, `openspec validate ampliar-panel-cau --strict`. Consulta el estado con `openspec status --change ampliar-panel-cau`. Tras revisar la última prueba manual, usa `/opsx:apply ampliar-panel-cau` en un asistente compatible (el comando puede variar).
 
 [Investigación](docs/investigacion.md) · [Respuestas de evaluación](docs/evaluacion.md) · [Comprobaciones](docs/pruebas.md)

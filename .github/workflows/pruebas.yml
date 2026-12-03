@@ -10,7 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Obtener código
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Inicializar y validar OpenSpec
+        env:
+          DO_NOT_TRACK: '1'
+          OPENSPEC_NO_UPDATE_CHECK: '1'
+        run: |
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec init --tools none --no-animation
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec validate ampliar-panel-cau --strict
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec status --change ampliar-panel-cau
       - name: Pruebas unitarias
         run: npm test
       - name: Integración en Chrome

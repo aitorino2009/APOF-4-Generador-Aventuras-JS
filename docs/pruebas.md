@@ -8,6 +8,7 @@
 - Historial: orden, cinco elementos, limpieza y conservación del actual, con DOM simulado.
 - Copia: API ausente, permiso denegado, copia exacta del actual y de una entrada histórica; portapapeles simulado.
 - CSS: comprobación estática de enlace, bloques, media queries y foco.
+- GitHub Actions: [ejecución 47172007367](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172007367) completada correctamente: 4 pruebas unitarias, 0 fallos, integración en Chrome real con filtros, historial, copia simulada y ancho de 360 px sin desbordamiento.
 
 Se incluyen pruebas reproducibles; el resultado de la comprobación manual no se inventa. Las comprobaciones de JavaScript anteriores no equivalen a usar Live Server en el equipo del alumno.
 
@@ -23,4 +24,4 @@ Se incluyen pruebas reproducibles; el resultado de la comprobación manual no se
 - [ ] Navegar con Tab, activar controles con teclado y comprobar foco.
 - [ ] Revisar 360px y escritorio en DevTools, sin desbordamiento.
 
-Tras completar, marcar 5.2 en tasks.md y consolidar con el comando del asistente OpenSpec.
+Tras completar, marcar 5.3 en tasks.md y consolidar con el comando del asistente OpenSpec.

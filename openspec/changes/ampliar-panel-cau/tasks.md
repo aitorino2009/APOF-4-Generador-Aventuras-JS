@@ -19,4 +19,5 @@
 ## 5. Validación
 
 - [x] 5.1 Añadir pruebas reproducibles de lógica y documentar su ejecución.
-- [ ] 5.2 Verificar manualmente en Live Server las categorías, historial, copia, consola, teclado y móvil.
+- [x] 5.2 Ejecutar las pruebas unitarias y de integración en Chrome mediante GitHub Actions.
+- [ ] 5.3 Verificar manualmente en Live Server las categorías, historial, copia, consola, teclado y móvil.
