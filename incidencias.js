@@ -1,5 +1,5 @@
 const gramaticaIncidencias = {
-  inicio: ["[#prioridad#] #equipo# #sintoma# #contexto#."],
+  inicio: ["[<prioridad>] <equipo> <sintoma> <contexto>."],
   prioridad: ["BAJA", "MEDIA", "ALTA", "CRÍTICA"],
   equipo: ["El portátil de contabilidad", "La impresora de red del aula", "El equipo de recepción", "El proyector de la sala de reuniones"],
   sintoma: ["no responde al pulsar el botón de encendido", "pierde la conexión Wi-Fi cada pocos minutos", "muestra un error de permiso al imprimir", "se queda bloqueado al abrir el navegador"],
