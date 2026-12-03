@@ -9,7 +9,7 @@
 
 ## 3. Historial y copia
 
-- [ ] 3.1 Implementar historial de máximo cinco, orden y limpieza.
+- [x] 3.1 Implementar historial de máximo cinco, orden y limpieza.
 - [ ] 3.2 Implementar copia del actual y de cada entrada, con gestión de errores.
 
 ## 4. Presentación

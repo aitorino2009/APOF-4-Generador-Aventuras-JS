@@ -1,4 +1,5 @@
 import { crearGenerador } from "./generacion.js";
+import { crearHistorial, LIMITE_HISTORIAL } from "./historial.js";
 
 const salida = document.getElementById("ticket-salida");
 const boton = document.getElementById("btn-generar");
@@ -6,6 +7,45 @@ const selector = document.getElementById("categoria");
 const prioridad = document.getElementById("ticket-prioridad");
 const categoria = document.getElementById("ticket-categoria");
 const estado = document.getElementById("estado");
+
+const historial = crearHistorial();
+const lista = document.getElementById("historial");
+const vacio = document.getElementById("historial-vacio");
+const contador = document.getElementById("contador-historial");
+const limpiar = document.getElementById("btn-limpiar");
+
+function crearEntrada(ticket) {
+  const entrada = document.createElement("li");
+  entrada.className = "entrada";
+  const meta = document.createElement("div");
+  meta.className = "entrada-meta";
+  const categoria = document.createElement("span");
+  categoria.textContent = ticket.categoria;
+  const prioridad = document.createElement("span");
+  prioridad.className = "prioridad";
+  prioridad.dataset.prioridad = ticket.prioridad;
+  prioridad.textContent = ticket.prioridad;
+  const texto = document.createElement("p");
+  texto.textContent = ticket.texto;
+  meta.append(categoria, prioridad);
+  entrada.append(meta, texto);
+  return entrada;
+}
+
+function renderizarHistorial() {
+  const tickets = historial.listar();
+  lista.replaceChildren(...tickets.map(crearEntrada));
+  vacio.hidden = tickets.length > 0;
+  contador.textContent = tickets.length + " / " + LIMITE_HISTORIAL;
+  limpiar.disabled = tickets.length === 0;
+}
+
+limpiar.addEventListener("click", () => {
+  historial.limpiar();
+  renderizarHistorial();
+  estado.textContent = "Historial limpiado.";
+  boton.focus();
+});
 
 function mostrarTicket(ticket) {
   salida.textContent = ticket.texto;
@@ -20,6 +60,8 @@ try {
     try {
       const ticket = generar(selector.value);
       mostrarTicket(ticket);
+      historial.agregar(ticket);
+      renderizarHistorial();
       estado.textContent = "";
       console.log(ticket.texto);
     } catch (error) {
