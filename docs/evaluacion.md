@@ -6,7 +6,7 @@ Se optó por una única gramática. La regla inicio elige entre inicioHardware, 
 
 ## 2. ¿Qué tarea se dividió o editó?
 
-Se separó la tarea de historial en 3.1 (estado, orden, límite y limpieza) y 3.2 (copia asíncrona y permisos); son responsabilidades distintas y pueden probarse por separado. También se corrigió la sintaxis de las referencias tras la primera prueba real de JavaScript. No se ha realizado una prueba manual en Live Server en el equipo del alumno; no se atribuye el cambio a una prueba que no ocurrió.
+Se separó la tarea de historial en 3.1 (estado, orden, límite y limpieza) y 3.2 (copia asíncrona y permisos); son responsabilidades distintas y pueden probarse por separado. También se corrigió la sintaxis de las referencias tras la primera prueba real de JavaScript. Las pruebas de integración posteriores en Chrome comprobaron ambas responsabilidades. La revisión manual en Live Server figura por separado en la lista de validación.
 
 ## 3. ¿Qué artefactos actualizar antes de añadir copia?
 

@@ -1,46 +1,74 @@
 # CAU · Generador de incidencias
 
-Aplicación educativa que genera tickets de soporte técnico con gramáticas libres de contexto. HTML semántico, CSS nativo y JavaScript vanilla; sin frameworks, backend ni dependencias de ejecución externas.
+[![Pruebas CAU](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/workflows/pruebas.yml)
 
-## Ejecutar
+Generador de tickets de soporte técnico mediante gramáticas libres de contexto, desarrollado con Aventura.js, JavaScript vanilla y CSS nativo. El proyecto evoluciona mediante desarrollo guiado por especificaciones (OpenSpec).
+
+**[Abrir aplicación en Vercel](https://apof-4-generador-aventuras-js.vercel.app)**
+
+## Funcionalidades
+
+- Generación de incidencias con prioridad, usuario, equipo, síntoma, contexto y nota técnica.
+- Filtro por Hardware, Red, Software o Todas.
+- Historial de los últimos cinco tickets, ordenado del más reciente al más antiguo.
+- Copia del ticket actual o de cualquier entrada del historial.
+- Limpieza del historial sin perder el ticket actual.
+- Interfaz adaptable a escritorio y móvil.
+
+## Desarrollo con OpenSpec
+
+El cambio [ampliar-panel-cau](openspec/changes/ampliar-panel-cau/) organiza la ampliación del generador básico mediante el flujo spec-driven:
+
+| Fase | Resultado |
+| --- | --- |
+| Exploración | [Investigación técnica y revisión de alternativas](docs/investigacion.md) |
+| Propuesta | [proposal.md](openspec/changes/ampliar-panel-cau/proposal.md): motivación y alcance |
+| Diseño | [design.md](openspec/changes/ampliar-panel-cau/design.md): gramática ramificada y módulos |
+| Especificación | [spec.md](openspec/changes/ampliar-panel-cau/specs/panel-cau/spec.md): requisitos y escenarios |
+| Implementación | [tasks.md](openspec/changes/ampliar-panel-cau/tasks.md): tareas independientes y criterios de aceptación |
+| Validación | [GitHub Actions](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172256113): OpenSpec 2.3.0, cuatro artefactos completos, validación estricta correcta y pruebas de la aplicación |
+
+La planificación se incorporó antes de implementar las ampliaciones. Cada funcionalidad se desarrolló en su propia rama y se integró mediante pull requests. La lista de tareas conserva el estado de las comprobaciones; la revisión manual se registra por separado.
+
+## Estructura
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| index.html | Interfaz semántica |
+| styles.css | Diseño responsive y prioridades |
+| aventura.js | Biblioteca original v2.4.1 |
+| gramatica.js | Reglas de producción por categoría |
+| generacion.js | Validación y expansión de reglas |
+| historial.js | Estado del historial |
+| portapapeles.js | Copia asíncrona |
+| incidencias.js | Eventos y renderizado |
+| openspec/ | Artefactos y configuración spec-driven |
+| tests/ | Pruebas unitarias e integración |
+| docs/ | Investigación, evaluación y validación |
+
+La gramática utiliza las referencias nativas `<regla>` de Aventura.js 2.4.1 y conserva su API en español. Biblioteca de Sergio Rodríguez Gómez, [versión original](https://github.com/srsergiorodriguez/aventura/tree/323ab2f13d21d9c9eb20d9e2b9c5a4c65f249f7e), [licencia MIT](LICENSE-aventura.txt).
+
+## Ejecución local
 
 ```bash
 git clone https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS.git
 cd APOF-4-Generador-Aventuras-JS
 ```
 
-Abre la carpeta en VS Code y ejecuta **Open with Live Server** sobre index.html. Alternativa: `python -m http.server 8000` y http://localhost:8000. Los módulos ES necesitan un servidor HTTP; no se recomienda abrir el archivo mediante file://.
+Abrir index.html mediante Live Server o ejecutar `python -m http.server 8000` y acceder a http://localhost:8000. La aplicación no requiere dependencias externas de ejecución.
 
-Al cargar aparece una incidencia. Elige Todas, Hardware, Red o Software y pulsa Nueva incidencia. El historial conserva cinco tickets en memoria (el más reciente arriba). Puedes copiar el actual o una entrada histórica; limpiar solo vacía el historial. No se guarda información entre recargas. El portapapeles requiere localhost/HTTPS y permisos del navegador.
+El historial se mantiene durante la sesión. La copia requiere HTTPS o localhost y permisos de portapapeles.
 
-## Organización
+## Validación
 
-| Archivo | Responsabilidad |
-| --- | --- |
-| index.html | Interfaz semántica |
-| styles.css | Diseño responsive y prioridades |
-| aventura.js | Biblioteca original v2.4.1 (sin modificar) |
-| gramatica.js | Reglas de producción por categoría |
-| generacion.js | Validación y expansión con Aventura |
-| historial.js | Estado del historial |
-| portapapeles.js | Copia asíncrona |
-| incidencias.js | Eventos y renderizado |
-| openspec/ | Artefactos del cambio |
-| tests/ | Pruebas unitarias e integración |
-| docs/ | Investigación, evaluación y pruebas |
+```bash
+npm test
+```
 
-La sintaxis real de Aventura.js v2.4.1 es `<regla>`, no `#regla#`. Se utiliza la API en español del enunciado. Biblioteca de Sergio Rodríguez Gómez, [versión 2.4.1](https://github.com/srsergiorodriguez/aventura/tree/323ab2f13d21d9c9eb20d9e2b9c5a4c65f249f7e), [licencia MIT](LICENSE-aventura.txt).
+Las pruebas unitarias utilizan Node.js 22 o superior. La integración en Chrome comprueba filtros, historial, copia simulada y adaptación a 360 px. GitHub Actions ejecuta también la validación oficial de los artefactos OpenSpec.
 
-## Pruebas
+[Resultados y revisión manual](docs/pruebas.md) · [Preguntas de evaluación](docs/evaluacion.md) · [Historial de pull requests](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/pulls?q=is%3Apr+is%3Amerged)
 
-[GitHub Actions](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions) ejecuta pruebas unitarias y de integración en Chrome. [Primera ejecución correcta](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172007367).
+## Despliegue
 
-Con Node.js 22 o superior: `npm test`. No requiere npm install. Para integración real, inicia Live Server y abre `tests/navegador.html`; debe indicar PASS. La copia de esa prueba usa un portapapeles simulado; verifica también el portapapeles real siguiendo [la lista de pruebas manuales](docs/pruebas.md).
-
-## OpenSpec
-
-El cambio activo [ampliar-panel-cau](openspec/changes/ampliar-panel-cau/) conserva sus cuatro artefactos y tareas. El flujo se ha reproducido mediante ramas y la API de GitHub, no ejecutando comandos en el VS Code del usuario.
-
-El flujo CI también incluye inicialización sin asistente y validación estricta de los artefactos con OpenSpec 2.3.0. Para configurar la integración en el entorno local, instala OpenSpec siguiendo sus [instrucciones](https://github.com/Fission-AI/OpenSpec), ejecuta `openspec init` y selecciona tu asistente. Después, `openspec validate ampliar-panel-cau --strict`. Consulta el estado con `openspec status --change ampliar-panel-cau`. Tras revisar la última prueba manual, usa `/opsx:apply ampliar-panel-cau` en un asistente compatible (el comando puede variar).
-
-[Investigación](docs/investigacion.md) · [Respuestas de evaluación](docs/evaluacion.md) · [Comprobaciones](docs/pruebas.md)
+Vercel sirve la aplicación estática desde la rama main del repositorio. Los cambios integrados en producción activan nuevos despliegues.

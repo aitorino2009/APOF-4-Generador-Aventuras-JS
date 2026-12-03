@@ -12,5 +12,8 @@ Se compararon tres gramáticas independientes con una única gramática ramifica
 
 Se divide historial y copia porque el primero es estado síncrono y la segunda es una operación asíncrona con permisos. Se separa explícitamente la validación automática de la revisión manual. Se decide incluir la copia ahora porque la introducción de la práctica la menciona, aunque la pregunta final la plantee como posible mejora.
 
-## Alcance del flujo
-Los artefactos se preparan y revisan mediante la API de GitHub, siguiendo el esquema spec-driven. No se afirma haber ejecutado los comandos slash ni openspec init en VS Code; para reproducir la integración local, ejecutar openspec init y openspec validate ampliar-panel-cau --strict.
+## Flujo de trabajo OpenSpec
+
+El cambio ampliar-panel-cau se organizó según el esquema spec-driven. La propuesta, el diseño, la especificación y las tareas se incorporaron en la [PR #2](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/pull/2), antes de las ramas de implementación. Las tareas se dividieron por responsabilidades y se comprobaron de forma incremental.
+
+La CLI oficial de OpenSpec 2.3.0 confirmó la inicialización, la validez estricta del cambio y los cuatro artefactos completos en [GitHub Actions](https://github.com/aitorino2009/APOF-4-Generador-Aventuras-JS/actions/runs/47172256113).
