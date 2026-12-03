@@ -1,0 +1,22 @@
+## 1. Gramática
+
+- [ ] 1.1 Añadir usuario, categorías, subreglas y notas técnicas; comprobar expansión real de Aventura.
+- [ ] 1.2 Separar generación de la interacción DOM y verificar categorías.
+
+## 2. Interfaz
+
+- [ ] 2.1 Añadir selector y contenedores semánticos; mantener generación inicial.
+
+## 3. Historial y copia
+
+- [ ] 3.1 Implementar historial de máximo cinco, orden y limpieza.
+- [ ] 3.2 Implementar copia del actual y de cada entrada, con gestión de errores.
+
+## 4. Presentación
+
+- [ ] 4.1 Añadir CSS nativo adaptable, prioridades y foco visible.
+
+## 5. Validación
+
+- [ ] 5.1 Añadir pruebas reproducibles de lógica y documentar su ejecución.
+- [ ] 5.2 Verificar manualmente en Live Server las categorías, historial, copia, consola, teclado y móvil.
