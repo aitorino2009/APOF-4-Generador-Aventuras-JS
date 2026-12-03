@@ -18,5 +18,5 @@
 
 ## 5. Validación
 
-- [ ] 5.1 Añadir pruebas reproducibles de lógica y documentar su ejecución.
+- [x] 5.1 Añadir pruebas reproducibles de lógica y documentar su ejecución.
 - [ ] 5.2 Verificar manualmente en Live Server las categorías, historial, copia, consola, teclado y móvil.
