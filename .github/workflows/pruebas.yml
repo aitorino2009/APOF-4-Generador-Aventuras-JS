@@ -1,0 +1,36 @@
+name: Pruebas CAU
+on:
+  push:
+    branches: [main, 'test/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Inicializar y validar OpenSpec
+        env:
+          DO_NOT_TRACK: '1'
+          OPENSPEC_NO_UPDATE_CHECK: '1'
+        run: |
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec init --tools none --no-animation
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec validate ampliar-panel-cau --strict
+          npx --yes --package=@fission-ai/openspec@2.3.0 openspec status --change ampliar-panel-cau
+      - name: Pruebas unitarias
+        run: npm test
+      - name: Integración en Chrome
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/cau-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8000/tests/navegador.html > /tmp/cau-dom.html
+          cat /tmp/cau-dom.html
+          grep -q 'data-resultado="pass"' /tmp/cau-dom.html

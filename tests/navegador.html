@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Pruebas del panel CAU</title></head>
+<body>
+  <h1>Pruebas de integración</h1>
+  <p id="resultado" role="status">Ejecutando…</p>
+  <iframe id="app" title="Panel CAU bajo prueba" width="360" height="700"></iframe>
+  <script type="module">
+    const frame = document.getElementById("app");
+    const resultado = document.getElementById("resultado");
+    function comprobar(condicion, mensaje) {
+      if (!condicion) throw new Error(mensaje);
+    }
+    frame.addEventListener("load", async () => {
+      try {
+        const d = frame.contentDocument;
+        const w = frame.contentWindow;
+        const $ = id => d.getElementById(id);
+        const lista = $("historial");
+        comprobar(lista.children.length === 1, "Ticket inicial");
+        for (const [valor, etiqueta] of [["hardware", "Hardware"], ["red", "Red"], ["software", "Software"], ["todas", null]]) {
+          const anterior = $("ticket-salida").textContent;
+          const cantidad = lista.children.length;
+          $("categoria").value = valor;
+          $("categoria").dispatchEvent(new w.Event("change", { bubbles: true }));
+          comprobar($("ticket-salida").textContent === anterior && lista.children.length === cantidad, "El selector no genera");
+          $("btn-generar").click();
+          comprobar(!etiqueta || $("ticket-categoria").textContent === etiqueta, "Filtro: " + valor);
+        }
+        $("btn-generar").click();
+        comprobar(lista.children.length === 5, "Límite de cinco");
+        comprobar(lista.firstElementChild.querySelector("p").textContent === $("ticket-salida").textContent, "Orden");
+        let copiado;
+        Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: {
+          async writeText(texto) { copiado = texto; }
+        } });
+        $("btn-copiar").click();
+        await Promise.resolve();
+        await Promise.resolve();
+        comprobar(copiado === $("ticket-salida").textContent, "Copia actual simulada");
+        const antiguo = lista.lastElementChild;
+        antiguo.querySelector("button").click();
+        await Promise.resolve();
+        await Promise.resolve();
+        comprobar(copiado === antiguo.querySelector("p").textContent, "Copia historial simulada");
+        const actual = $("ticket-salida").textContent;
+        $("btn-limpiar").click();
+        comprobar(lista.children.length === 0 && $("ticket-salida").textContent === actual, "Limpiar sin borrar actual");
+        comprobar(!$("historial-vacio").hidden && $("btn-limpiar").disabled, "Estado vacío");
+        $("btn-generar").click();
+        comprobar(lista.children.length === 1, "Generación tras limpiar");
+        comprobar(d.documentElement.scrollWidth <= d.documentElement.clientWidth, "Sin desbordamiento en 360px");
+        resultado.textContent = "PASS: integración, filtros, historial, copia simulada y ancho móvil.";
+        resultado.dataset.resultado = "pass";
+      } catch (error) {
+        resultado.textContent = "FAIL: " + error.message;
+        resultado.dataset.resultado = "fail";
+        console.error(error);
+      }
+    }, { once: true });
+    frame.src = "../index.html";
+  </script>
+</body>
+</html>
