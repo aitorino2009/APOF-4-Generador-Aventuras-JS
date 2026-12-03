@@ -1,5 +1,6 @@
 import { crearGenerador } from "./generacion.js";
 import { crearHistorial, LIMITE_HISTORIAL } from "./historial.js";
+import { copiarTexto } from "./portapapeles.js";
 
 const salida = document.getElementById("ticket-salida");
 const boton = document.getElementById("btn-generar");
@@ -13,6 +14,22 @@ const lista = document.getElementById("historial");
 const vacio = document.getElementById("historial-vacio");
 const contador = document.getElementById("contador-historial");
 const limpiar = document.getElementById("btn-limpiar");
+const copiarActual = document.getElementById("btn-copiar");
+let ticketActual = null;
+
+async function copiarTicket(ticket) {
+  try {
+    await copiarTexto(ticket.texto);
+    estado.textContent = "Ticket copiado al portapapeles.";
+  } catch (error) {
+    estado.textContent = "No se pudo copiar. Selecciona el texto y cópialo manualmente.";
+    console.warn(error);
+  }
+}
+
+copiarActual.addEventListener("click", () => {
+  if (ticketActual) return copiarTicket(ticketActual);
+});
 
 function crearEntrada(ticket) {
   const entrada = document.createElement("li");
@@ -28,7 +45,13 @@ function crearEntrada(ticket) {
   const texto = document.createElement("p");
   texto.textContent = ticket.texto;
   meta.append(categoria, prioridad);
-  entrada.append(meta, texto);
+  const copiar = document.createElement("button");
+  copiar.type = "button";
+  copiar.className = "secundario";
+  copiar.textContent = "Copiar ticket";
+  copiar.setAttribute("aria-label", "Copiar ticket de " + ticket.categoria + " de prioridad " + ticket.prioridad);
+  copiar.addEventListener("click", () => copiarTicket(ticket));
+  entrada.append(meta, texto, copiar);
   return entrada;
 }
 
@@ -48,6 +71,8 @@ limpiar.addEventListener("click", () => {
 });
 
 function mostrarTicket(ticket) {
+  ticketActual = ticket;
+  copiarActual.disabled = false;
   salida.textContent = ticket.texto;
   prioridad.textContent = ticket.prioridad;
   prioridad.dataset.prioridad = ticket.prioridad;
