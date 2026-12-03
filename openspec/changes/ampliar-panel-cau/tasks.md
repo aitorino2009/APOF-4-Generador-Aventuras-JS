@@ -14,7 +14,7 @@
 
 ## 4. Presentación
 
-- [ ] 4.1 Añadir CSS nativo adaptable, prioridades y foco visible.
+- [x] 4.1 Añadir CSS nativo adaptable, prioridades y foco visible.
 
 ## 5. Validación
 
