@@ -5,7 +5,7 @@
 
 ## 2. Interfaz
 
-- [ ] 2.1 Añadir selector y contenedores semánticos; mantener generación inicial.
+- [x] 2.1 Añadir selector y contenedores semánticos; mantener generación inicial.
 
 ## 3. Historial y copia
 

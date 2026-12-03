@@ -3,12 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generador de tickets de soporte técnico con Aventura.js.">
   <title>CAU | Generador de incidencias</title>
 </head>
 <body>
-  <h1>CAU / Soporte Técnico — Generador de incidencias</h1>
-  <button id="btn-generar" type="button">Nueva incidencia</button>
-  <p id="ticket-salida" aria-live="polite"></p>
+  <header class="cabecera">
+    <div class="envoltura cabecera-contenido">
+      <span class="marca">CAU<span class="marca-punto">.</span></span>
+      <span class="cabecera-etiqueta">Centro de atención a usuarios</span>
+      <span class="estado-servicio">Simulador de soporte</span>
+    </div>
+  </header>
+  <main class="envoltura">
+    <div class="introduccion">
+      <p class="sobrelinea">Mesa de ayuda / Herramientas</p>
+      <h1>Generador de incidencias</h1>
+      <p>Simula tickets técnicos para practicar la clasificación y el diagnóstico de incidencias.</p>
+    </div>
+    <div class="paneles">
+      <section class="panel" aria-labelledby="titulo-generador">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobrelinea">01 / Generador</p>
+            <h2 id="titulo-generador">Nueva incidencia</h2>
+          </div>
+        </div>
+        <div class="controles">
+          <div class="campo">
+            <label for="categoria">Categoría de incidencia</label>
+            <select id="categoria" aria-describedby="ayuda-categoria">
+              <option value="todas">Todas</option>
+              <option value="hardware">Hardware</option>
+              <option value="red">Red</option>
+              <option value="software">Software</option>
+            </select>
+          </div>
+          <button id="btn-generar" type="button" class="primario">Nueva incidencia</button>
+        </div>
+        <p id="ayuda-categoria" class="ayuda">El filtro se aplica al siguiente ticket generado.</p>
+        <article class="ticket" aria-labelledby="titulo-ticket">
+          <div class="ticket-cabecera">
+            <h3 id="titulo-ticket">Ticket actual</h3>
+            <span id="ticket-prioridad" class="prioridad"></span>
+          </div>
+          <p id="ticket-categoria" class="ticket-categoria"></p>
+          <p id="ticket-salida" aria-live="polite" aria-atomic="true">Generando incidencia…</p>
+          <button id="btn-copiar" type="button" class="secundario" disabled>Copiar ticket</button>
+        </article>
+      </section>
+      <section class="panel" aria-labelledby="titulo-historial">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobrelinea">02 / Registro de sesión</p>
+            <h2 id="titulo-historial">Historial <span id="contador-historial" class="contador">0 / 5</span></h2>
+          </div>
+          <button id="btn-limpiar" type="button" class="secundario" disabled>Limpiar historial</button>
+        </div>
+        <p class="ayuda">Últimos cinco tickets de esta sesión, del más reciente al más antiguo.</p>
+        <p id="historial-vacio" class="vacio">Todavía no hay incidencias guardadas.</p>
+        <ol id="historial" class="historial"></ol>
+      </section>
+    </div>
+    <p id="estado" role="status" aria-atomic="true" class="mensaje-estado"></p>
+    <noscript>Activa JavaScript para utilizar el generador.</noscript>
+  </main>
+  <footer class="envoltura pie">Práctica de soporte técnico · Aventura.js · JavaScript vanilla</footer>
   <script src="aventura.js"></script>
   <script type="module" src="incidencias.js"></script>
 </body>
