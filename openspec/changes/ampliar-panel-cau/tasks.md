@@ -1,7 +1,7 @@
 ## 1. Gramática
 
-- [ ] 1.1 Añadir usuario, categorías, subreglas y notas técnicas; comprobar expansión real de Aventura.
-- [ ] 1.2 Separar generación de la interacción DOM y verificar categorías.
+- [x] 1.1 Añadir usuario, categorías, subreglas y notas técnicas; comprobar expansión real de Aventura.
+- [x] 1.2 Separar generación de la interacción DOM y verificar categorías.
 
 ## 2. Interfaz
 
