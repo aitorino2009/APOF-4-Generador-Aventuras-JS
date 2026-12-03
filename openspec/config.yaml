@@ -1,0 +1,9 @@
+schema: spec-driven
+context: |
+  Proyecto educativo CAU en español, HTML semántico, CSS nativo y JavaScript vanilla.
+  Aventura.js 2.4.1 local; sus referencias nativas son <regla>.
+  Sin frameworks ni dependencias de ejecución adicionales.
+rules:
+  tasks:
+    - Separar funcionalidades en tareas pequeñas y verificables.
+    - No marcar verificaciones manuales sin realizarlas.
